@@ -51,7 +51,11 @@ function crewHTML(){
   <div class="payouts">${P.payouts(doc).map((c,i)=>`<button data-do="addresses" class="person bare"><span class="avatar c${i}">${icon(({Editor:'cut',Colorist:'color','Sound designer':'audio'})[c.name]||'user')}</span><span class="who">${esc(c.name)}<small>${short(c.address)}</small></span><span class="ratio">${c.share}%</span><b>${fmt(c.amount)} <small>XLM</small></b></button>`).join('')}</div>`
 }
 function clearMovie(){
-  if(movie.startsWith('blob:')) URL.revokeObjectURL(movie)
+  if(movie.startsWith('blob:')){
+    const old=movie
+    if($('player')){$('player').removeAttribute('src');$('player').load()}
+    setTimeout(()=>URL.revokeObjectURL(old),1000)
+  }
   movie='';currentHash='';filename='';problem=''
 }
 async function loadDoc(next,ref=null){
@@ -174,7 +178,7 @@ $('import').onchange=async e=>{
   try{
     if(file.size>24000)throw Error()
     const ref=clean(JSON.parse(await file.text()))
-    if(!busy)await loadDoc(ref.doc,ref)
+    if(!busy){removeHash();await loadDoc(ref.doc,ref)}
   } catch {toast('Choose a valid RoamPay JSON receipt.')}
 }
 function removeHash(){
@@ -249,10 +253,10 @@ document.addEventListener('click',async e=>{
           ${label('Confirm on Testnet','confirm','primary pay','arrow')}`)
         }break
       case 'confirm':await payment();break
-      case 'example':await loadDoc(sampleProof.doc,clean(sampleProof));break
+      case 'example':removeHash();await loadDoc(sampleProof.doc,clean(sampleProof));break
       case 'open':{
         const ref=[clean(sampleProof),...historyList][Number(button.dataset.index)]
-        await loadDoc(ref.doc,ref);break
+        removeHash();await loadDoc(ref.doc,ref);break
       }
       case 'verify':await verifyLive(receipt,++serial);break
       case 'export':download('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(receipt,null,2)),doc.id+'-receipt.json');break

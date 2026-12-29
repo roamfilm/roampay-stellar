@@ -2,7 +2,7 @@
 
 **Approve the cut. Pay the crew.** A solo project by [RoamFilm](https://github.com/roamfilm) for Stellar Hacks · Full Orbit.
 
-[Open the live app](https://roamfilm.github.io/roampay-stellar/) · [Inspect the sample transaction](https://horizon-testnet.stellar.org/transactions/3875a8e7dd904802100a2d3d3e1f17fed52bd4d53608361795201b8db4ef27e2) · [View the three payments](https://horizon-testnet.stellar.org/transactions/3875a8e7dd904802100a2d3d3e1f17fed52bd4d53608361795201b8db4ef27e2/operations)
+[Open the live app](https://roamfilm.github.io/roampay-stellar/) · [Watch the 64-second demo](https://roamfilm.github.io/roampay-stellar/demo.html) · [Inspect the sample transaction](https://horizon-testnet.stellar.org/transactions/3875a8e7dd904802100a2d3d3e1f17fed52bd4d53608361795201b8db4ef27e2) · [View the three payments](https://horizon-testnet.stellar.org/transactions/3875a8e7dd904802100a2d3d3e1f17fed52bd4d53608361795201b8db4ef27e2/operations)
 
 ![RoamPay invoice showing an original sunset film and a three-person crew split](docs/invoice.jpg)
 
