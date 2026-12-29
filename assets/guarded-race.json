@@ -1,0 +1,7 @@
+{
+  "invoice": "RP-2BA10792C9A4D8A43D33DFB0EACF3DE5",
+  "committed": "8cca43a3c17d26db25db51f18fd5123448c9eb47a3d631e51bc76ca4e2f3fbc0",
+  "failed": "f99f22f45aaf14d957d6174b0840f44a43973a543c18ebf76fed49a97a2da8fd",
+  "marker": "GAS2QJSEH7MBRWHVAXE6B7QTWZZBPCNR7OO5CAA7S7OHAKF4EINXB3VP",
+  "result": "Horizon responded 400 · tx_failed op_already_exists op_success op_success op_success. Check Testnet availability and the recipient accounts."
+}

@@ -3,6 +3,7 @@ node_modules/
 .DS_Store
 *.log
 *.tmp
+guarded.tmp*.json
 *.pem
 *.key
 

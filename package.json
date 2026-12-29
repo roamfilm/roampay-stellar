@@ -1,6 +1,6 @@
 {
   "name": "roampay-stellar",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "File-bound split invoices for post-production crews on Stellar Testnet",
   "license": "MIT",
@@ -9,11 +9,19 @@
     "test": "node --test tests/*.test.mjs",
     "build": "node build.mjs",
     "verify": "node verify.mjs",
-    "seed": "node seed.mjs"
+    "test:browser": "node tests/browser.mjs",
+    "test:live": "node tests/browser.mjs --live",
+    "race": "node seed.mjs"
   },
-  "engines": {"node": ">=22"},
+  "engines": {
+    "node": ">=24"
+  },
   "dependencies": {
     "@fontsource-variable/dm-sans": "6.0.1",
-    "@stellar/stellar-sdk": "17.5.0"
+    "@stellar/stellar-sdk": "17.5.0",
+    "@stellar/varial-sdk": "7.0.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
   }
 }

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>RoamPay · A two-minute handoff test</title>
+    <link rel="icon" href="docs/logo.png" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f7f4;
+        color: #191b23;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      #app {
+        margin: auto;
+        padding: 24px 0 70px;
+        width: min(92%, 740px);
+      }
+      a {
+        text-decoration: none;
+        color: #3938c9;
+        font-weight: 650;
+      }
+      header,
+      header a,
+      .buttons {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+        border-bottom: 1px solid #dedfdf;
+        padding: 0 0 18px;
+      }
+      header a:first-child {
+        font-size: 25px;
+        font-weight: 800;
+        letter-spacing: -0.06em;
+        color: #191b23;
+      }
+      h1 {
+        font-size: clamp(36px, 6vw, 57px);
+        letter-spacing: -0.06em;
+        line-height: 1.05;
+        margin: 14px 0 18px;
+      }
+      small {
+        display: block;
+        color: #565c68;
+        font-weight: 500;
+        margin: 6px 0;
+      }
+      p {
+        color: #555960;
+      }
+      section {
+        margin-top: 32px;
+      }
+      .kicker {
+        color: #4746f5;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      ol {
+        padding: 20px 25px 20px 43px;
+        margin: 22px 0;
+        background: #ededff;
+        border-radius: 17px;
+      }
+      li {
+        padding: 4px;
+      }
+      form {
+        padding: clamp(17px, 4vw, 34px);
+        background: white;
+        border: 1px solid #dedfdf;
+        border-radius: 19px;
+      }
+      label {
+        display: block;
+        font-weight: 650;
+        margin: 0 0 22px;
+      }
+      textarea,
+      select {
+        font: inherit;
+        font-weight: 450;
+        width: 100%;
+        margin-top: 7px;
+        border: 1px solid #d7d9e0;
+        background: #fafafa;
+        border-radius: 9px;
+        padding: 11px;
+        color: inherit;
+        resize: vertical;
+      }
+      button,
+      .go {
+        display: inline-block;
+        border-radius: 12px;
+        padding: 12px 16px;
+        background: white;
+        border: 1px solid #d7d9e0;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        color: #1c1f2e;
+      }
+      .go {
+        background: #4746f5;
+        color: white;
+        border-color: transparent;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      #response {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+      .opt {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        margin: 16px 0;
+        font-size: 14px;
+        color: #494d59;
+        font-weight: 510;
+      }
+      .opt input {
+        margin: 4px 0 0;
+        accent-color: #4746f5;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <a href="./"><img src="docs/logo.png" width="35" alt="" />RoamPay</a
+        ><a href="./" target="_blank" rel="noopener">Open demo ↗</a>
+      </header>
+      <section>
+        <div class="kicker">Field test &nbsp; / &nbsp; Editors &amp; clients</div>
+        <h1>Which cut would you pay for?</h1>
+        <p>
+          Try a real handoff with sample data. No wallet, client details or real funds needed. Tell
+          us what worked and what got in the way.
+        </p>
+        <ol>
+          <li>
+            <a href="./" target="_blank" rel="noopener">Open the sample invoice ↗</a> and play the
+            clip. Find the sound designer’s share.
+          </li>
+          <li>
+            Choose a different short video on your device. What changed? Select the RoamPay wordmark
+            to reset.
+          </li>
+          <li>
+            Open the signed sample receipt. Find the transaction and decide what it proves. Return
+            here to share your experience.
+          </li>
+        </ol>
+      </section>
+      <form id="survey">
+        <label
+          >Your role<select id="role" required>
+            <option value="">Choose one</option>
+            <option>Editor or post-production freelancer</option>
+            <option>Client or producer</option>
+            <option>Both editor and client</option>
+            <option>Other tester</option>
+          </select></label
+        >
+        <label
+          >On your last project, how did you agree on a version and arrange payment?<textarea
+            id="process"
+            rows="3"
+            maxlength="400"
+            required
+          ></textarea>
+        </label>
+        <label
+          >How far did you get in RoamPay?<select id="result" required>
+            <option value="">Choose one</option>
+            <option>I completed the three tasks</option>
+            <option>I needed help to finish</option>
+            <option>I stopped partway through</option>
+            <option>I did not try the demo</option>
+          </select></label
+        >
+        <label
+          >What did you see when you changed the file? What does the receipt tell you?<textarea
+            id="seen"
+            rows="3"
+            maxlength="400"
+            required
+          ></textarea>
+        </label>
+        <label
+          >Would you use this on a project? Why or why not?<textarea
+            id="change"
+            rows="3"
+            maxlength="400"
+            required
+          ></textarea>
+        </label>
+        <small
+          >Keep names, amounts tied to real jobs, addresses, private links, passwords and keys out
+          of the form.</small
+        >
+        <div class="buttons"><button type="button" id="copy">Copy answers</button></div>
+        <label class="opt"
+          ><input type="checkbox" id="public" />I understand that GitHub will receive my answers
+          when I open the draft. Posting it will make my answers and GitHub username public.</label
+        >
+        <button class="go" id="review" disabled type="submit">Review on GitHub ↗</button>
+        <p id="response" role="status">
+          Your answers stay in this tab until you choose to share. Review the draft and submit it on
+          GitHub only if you want to.
+        </p>
+      </form>
+    </main>
+    <script>
+      const get = (id) => document.getElementById(id)
+      const survey = get('survey')
+      const values = () =>
+        ['role', 'process', 'result', 'seen', 'change'].map((id) => get(id).value.trim())
+      function feedback() {
+        const answers = values()
+        if (!survey.reportValidity() || answers.some((v) => !v)) return ''
+        const fields = [
+          'Role',
+          'Previous workflow',
+          'Test completion',
+          'File check and receipt',
+          'Adoption and concerns',
+        ]
+        const body = answers.map((v, i) => '## ' + fields[i] + '\n' + v).join('\n\n')
+        if (/\b[SG][A-Z2-7]{55}\b|https?:\/\/|@|github_pat_/i.test(body)) {
+          get('response').textContent =
+            'Remove account addresses, contact details, links and secrets first.'
+          return ''
+        }
+        return body
+      }
+      get('public').onchange = () => {
+        get('review').disabled = !get('public').checked
+      }
+      get('copy').onclick = async () => {
+        const body = feedback()
+        if (!body) return
+        try {
+          await navigator.clipboard.writeText(body)
+          get('response').textContent = 'Copied locally. Share only with someone you trust.'
+        } catch {
+          get('response').textContent = body
+        }
+      }
+      survey.onsubmit = (e) => {
+        e.preventDefault()
+        if (!get('public').checked) return
+        const body = feedback()
+        if (!body) return
+        const dest = new URL('https://github.com/roamfilm/roampay-stellar/issues/new')
+        dest.searchParams.set('title', 'Handoff test · ' + get('role').value)
+        dest.searchParams.set('body', body)
+        if (dest.href.length > 7000) {
+          get('response').textContent = 'Shorten your answers or use Copy answers.'
+          return
+        }
+        window.open(dest.toString(), '_blank', 'noopener,noreferrer')
+      }
+    </script>
+  </body>
+</html>

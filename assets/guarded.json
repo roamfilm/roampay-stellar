@@ -1,0 +1,37 @@
+{
+  "doc": {
+    "version": 2,
+    "id": "RP-2BA10792C9A4D8A43D33DFB0EACF3DE5",
+    "title": "Solstice / Final cut",
+    "client": "Northline Studio",
+    "file": "1e0a805c9e5096e5240e6742d161bbb2e7e790ebc21b77a2456a55edf0c7aa9d",
+    "total": "120.0000000",
+    "crew": [
+      {
+        "name": "Editor",
+        "address": "GBBHKHDHK2CJYZAYQHPUNAJAS6BTKK6IKYJDMQTW5SRGNBEKDDLLYKDA",
+        "share": 60
+      },
+      {
+        "name": "Colorist",
+        "address": "GC24BUVJI6WFOMO2H5EGQ45HDGDFD3TJGPXPOKXML7SR6SBQ2SDM6R5Y",
+        "share": 25
+      },
+      {
+        "name": "Sound designer",
+        "address": "GDJIYEHGXRL7WTLLXOCKF3ZZR7U6MCIM36RYVDFJ5CMWFLZK5FGXQGNC",
+        "share": 15
+      }
+    ],
+    "stage": "final",
+    "kind": "lead",
+    "issuer": "GBBHKHDHK2CJYZAYQHPUNAJAS6BTKK6IKYJDMQTW5SRGNBEKDDLLYKDA",
+    "signature": "5EKAGoKyXcMNQgVQdGo7ePs4p7/kUmzO7zvvF72aJK7YAhkOsZFMckO1Qibz2WIM4OZ3TKwPjGTXrtXQC2dNAA=="
+  },
+  "hash": "8cca43a3c17d26db25db51f18fd5123448c9eb47a3d631e51bc76ca4e2f3fbc0",
+  "payer": "GBTJQCCKGTQK3J4IHSEUVYILBJM25VPJCLLD3BDBQQF2DHTOFPUBWSCE",
+  "ledger": 6503563,
+  "time": "2026-12-29T10:51:16Z",
+  "fee": "0.0000400",
+  "memo": "648d39a71b361afb819f7d9e2c55d0cb18e586824e85c372af14e9cc3a492c01"
+}
