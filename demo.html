@@ -3,142 +3,132 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RoamPay · Approve the cut. Pay the crew.</title>
-    <meta
-      name="description"
-      content="See an editor, a colorist and a sound designer get paid in one Stellar Testnet transaction."
-    />
-    <meta property="og:title" content="RoamPay · 64-second demo" />
-    <meta property="og:image" content="https://roamfilm.github.io/roampay-stellar/docs/cover.jpg" />
+    <title>RoamPay v2 · Two payers. One payout.</title>
+    <meta name="description" content="Watch two accounts try to pay the same video invoice on Stellar Testnet. Inspect the signed receipt and see which transaction settled." />
+    <meta property="og:title" content="RoamPay · Two payers. One payout." />
+    <meta property="og:description" content="An 81-second look at file checks, signed invoices and a single crew payout on Stellar Testnet." />
+    <meta property="og:image" content="https://roamfilm.github.io/roampay-stellar/docs/cover.jpg?v=2" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:alt" content="RoamPay v2. A verified 120 test XLM invoice split between three collaborators." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="docs/logo.png" />
     <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: #171921;
-        color: white;
-        font:
-          16px/1.5 system-ui,
-          sans-serif;
-      }
-      main {
-        width: min(94vw, 1070px);
-        margin: auto;
-        padding: 26px 0 36px;
-      }
-      header,
-      footer,
-      a {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      header {
-        margin-bottom: 24px;
-      }
-      a {
-        color: inherit;
-        text-decoration: none;
-        font-weight: 620;
-      }
-      header a:first-child {
-        font-size: 26px;
-        font-weight: 750;
-        letter-spacing: -1.5px;
-        margin-right: auto;
-      }
-      header a:last-child {
-        color: #171921;
-        background: #fff;
-        border-radius: 11px;
-        padding: 10px 16px;
-        font-size: 15px;
-      }
-      img {
-        width: 37px;
-      }
-      video {
-        display: block;
-        width: 100%;
-        aspect-ratio: 16/9;
-        border-radius: 18px;
-        background: #111320;
-      }
-      h1 {
-        font-size: clamp(32px, 4vw, 53px);
-        letter-spacing: -0.055em;
-        line-height: 1.1;
-        margin: 30px 0 10px;
-      }
-      p {
-        max-width: 750px;
-        color: #c7cbd8;
-        margin: 0 0 24px;
-      }
-      footer {
-        border-top: 1px solid #ffffff25;
-        flex-wrap: wrap;
-        padding-top: 22px;
-        gap: 20px;
-        font-size: 14px;
-      }
-      footer span {
-        color: #a5a9b6;
-        margin-right: auto;
-      }
-      footer a {
-        color: #c4c4ff;
-      }
-      a:hover {
-        text-decoration: underline;
-      }
-      @media (max-width: 580px) {
-        footer span {
-          width: 100%;
-        }
-        header a:last-child {
-          font-size: 13px;
-          padding: 10px;
-        }
-        header a:first-child {
-          font-size: 22px;
-        }
+      * {box-sizing: border-box}
+      :root {color-scheme:dark}
+      body {margin:0;background:#171921;color:#fafaf9;font:16px/1.55 system-ui,sans-serif}
+      main {width:min(92%,1080px);margin:auto;padding:24px 0 46px}
+      header,footer,nav,.proof {display:flex;align-items:center;gap:12px}
+      header {margin-bottom:24px}
+      a {color:inherit;text-decoration:none;font-weight:620}
+      a:hover {text-decoration:underline}
+      header a:first-child {display:flex;align-items:center;gap:10px;font-size:26px;letter-spacing:-1.45px;margin-right:auto}
+      header a:last-child {display:flex;align-items:center;color:#191b23;background:#f7f7f4;border-radius:11px;padding:10px 16px;font-size:15px}
+      header small {color:#aeb1be;margin-right:10px}
+      img {width:38px}
+      video {display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:#11131c;box-shadow:0 14px 32px #10111f57;outline:1px solid #ffffff19}
+      nav {flex-wrap:wrap;margin:22px 0 32px;gap:8px}
+      nav button {flex:1 0 auto;background:transparent;color:#dcdde5;border-radius:11px;border:1px solid #ffffff25;font:600 14px/1.4 system-ui;padding:12px 9px;cursor:pointer}
+      button span {color:#a6a6fa;margin-right:6px;font-variant-numeric:tabular-nums;font-weight:500}
+      nav button:hover,nav button[aria-current] {background:#302e63;border-color:#908cff;color:white}
+      nav button[aria-current] span {color:#c7c6ff}
+      h1 {font-size:clamp(36px,5vw,58px);letter-spacing:-.06em;line-height:1.06;margin:12px 0 16px}
+      p {max-width:760px;color:#d1d3df;margin:0 0 22px}
+      .proof {display:grid;grid-template-columns:1fr 1fr;margin:24px 0 18px}
+      .proof a {display:grid;gap:5px;border-radius:16px;padding:18px 22px;background:#232631}
+      .proof a:hover {background:#292d39;text-decoration:none}
+      .proof small {font-size:14px;color:#c7cadb;font-weight:450}
+      .proof strong {font-size:19px;letter-spacing:-.02em;color:#78e2c8}
+      .proof a:last-child strong {color:#ffb085}
+      details {max-width:825px;color:#b6bbcc;font-size:15px;margin:25px 0}
+      details p {margin:12px 0}
+      summary {cursor:pointer;color:#d5d8e2;font-weight:600}
+      footer {border-top:1px solid #ffffff25;flex-wrap:wrap;padding-top:22px;gap:20px;font-size:14px}
+      footer span {color:#aeb1bf;margin-right:auto}
+      footer a, .receipt {color:#c2c0ff}
+      :focus-visible {outline:3px solid #ffb085;outline-offset:4px}
+      @media (max-width:760px) {
+        .proof {grid-template-columns:1fr}
+        main {padding-top:18px}
+        nav {display:grid;grid-template-columns:repeat(2,1fr)}
+        nav button {font-size:13px;padding:11px 2px}
+        nav button:last-child {grid-column:1/-1}
+        header small {display:none}
+        header a:first-child {font-size:23px}
+        footer span {width:100%}
+        header a:last-child {font-size:14px;padding:9px 12px}
       }
     </style>
   </head>
   <body>
     <main>
       <header>
-        <a href="./"><img src="docs/logo.png" alt="" />RoamPay</a><a href="./">Open the app ↗</a>
+        <a href="./"><img src="docs/logo.png" alt="" />RoamPay</a>
+        <small>v2 &nbsp; / &nbsp; Stellar Testnet &nbsp; / &nbsp; 1:21</small>
+        <a href="./">Open the app ↗</a>
       </header>
-      <video
-        controls
-        playsinline
-        preload="metadata"
-        poster="docs/cover.jpg"
-        aria-label="RoamPay product demonstration"
-      >
-        <source src="docs/demo.mp4" type="video/mp4" />
-        <track kind="captions" src="docs/captions.vtt" srclang="en" label="English" default />
+      <video id="film" controls playsinline preload="metadata" poster="docs/cover.jpg?v=2" aria-label="RoamPay v2 product demonstration">
+        <source src="docs/demo.mp4?v=2" type="video/mp4" />
+        <track kind="captions" src="docs/captions.vtt?v=2" srclang="en" label="English" />
+        <a href="docs/demo.mp4?v=2">Download the demo</a>
       </video>
-      <h1>Approve the cut. Pay the crew.</h1>
-      <p>
-        This original walkthrough shows the file check and crew payment. The current version adds
-        signed invoices, a Varial wallet option and cross-device receipt recovery. Each new payment
-        also reserves 1 test XLM in a one-time marker account.
-      </p>
-      <p><a href="./#proof" style="color: #ffcea5">Inspect the signed v2 receipt ↗</a></p>
+      <nav aria-label="Video chapters">
+        <button data-time="0"><span>0:00</span>Two payers</button>
+        <button data-time="12.8"><span>0:13</span>Create</button>
+        <button data-time="34.55"><span>0:35</span>File check</button>
+        <button data-time="54.42"><span>0:54</span>Replay</button>
+        <button data-time="69.95"><span>1:10</span>Receipt</button>
+      </nav>
+      <h1>Two payers. One payout.</h1>
+      <p>Two accounts tried to pay the same signed invoice in Stellar Testnet ledger 6503563.
+        The first created the invoice marker and paid the editor, colorist and sound designer.
+        The second could not create that marker again. The crew received 120 test XLM in total.</p>
+      <div class="proof">
+        <a href="https://horizon-testnet.stellar.org/transactions/8cca43a3c17d26db25db51f18fd5123448c9eb47a3d631e51bc76ca4e2f3fbc0/operations">
+          <strong>Payment settled ↗</strong><small>72 for editing · 30 for color · 18 for sound</small>
+        </a>
+        <a href="https://horizon-testnet.stellar.org/transactions/f99f22f45aaf14d957d6174b0840f44a43973a543c18ebf76fed49a97a2da8fd">
+          <strong>Duplicate failed ↗</strong><small>Same invoice ID · No second crew payout</small>
+        </a>
+      </div>
+      <a class="receipt" href="./#proof">Inspect the signed receipt in RoamPay ↗</a>
+      <details>
+        <summary>How to read the demo and fees</summary>
+        <p>The animation illustrates signing in Varial. The recorded Testnet payments used
+          disposable SDK accounts. The signature proves control of a key. Check the full address
+          with your editor and send the file separately.</p>
+        <p>The successful payer spent 121.00004 test XLM. In addition to the crew split,
+          1 test XLM stays in the marker account until a network reset and 0.00004 went to
+          the network. The checkout showed a fee cap of 0.0004. Failed transactions may incur fees.
+          The marker applies to one invoice ID. A reissued invoice can be paid separately.</p>
+      </details>
       <footer>
-        <span>RoamFilm &nbsp; / &nbsp; Solo build &nbsp; / &nbsp; 1:04</span>
+        <span>RoamFilm &nbsp; / &nbsp; Solo build &nbsp; / &nbsp; 1:21</span>
         <a href="https://github.com/roamfilm/roampay-stellar">Source ↗</a>
-        <a
-          href="https://horizon-testnet.stellar.org/transactions/3875a8e7dd904802100a2d3d3e1f17fed52bd4d53608361795201b8db4ef27e2/operations"
-          >Original video proof ↗</a
-        >
-        <a href="docs/demo.mp4">MP4 ↗</a>
+        <a href="docs/captions.vtt?v=2" download>English captions ↓</a>
+        <a href="docs/demo.mp4?v=2" download>1080p MP4 ↓</a>
       </footer>
     </main>
+    <script>
+      const player = document.querySelector('video')
+      const chapters = [...document.querySelectorAll('nav button')]
+      function highlight() {
+        let active = chapters[0]
+        for (const b of chapters) if (player.currentTime >= Number(b.dataset.time)) active = b
+        for (const b of chapters) {
+          if (b === active) b.setAttribute('aria-current', 'true')
+          else b.removeAttribute('aria-current')
+        }
+      }
+      for (const b of chapters) {
+        b.addEventListener('click', () => {
+          player.currentTime = Number(b.dataset.time)
+          highlight()
+          player.play().catch(() => player.focus())
+        })
+      }
+      player.addEventListener('timeupdate', highlight)
+      highlight()
+    </script>
   </body>
 </html>

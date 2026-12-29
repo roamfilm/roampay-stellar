@@ -2,7 +2,7 @@
 
 **Approve the cut. Pay the crew.** A solo project by [RoamFilm](https://github.com/roamfilm) for Stellar Hacks · Full Orbit.
 
-[Try the app](https://roamfilm.github.io/roampay-stellar/) · [Inspect a signed receipt](https://roamfilm.github.io/roampay-stellar/#proof) · [Watch the original 64-second demo](https://roamfilm.github.io/roampay-stellar/demo.html) · [Give feedback](https://roamfilm.github.io/roampay-stellar/feedback.html)
+[Try the app](https://roamfilm.github.io/roampay-stellar/) · [Inspect a signed receipt](https://roamfilm.github.io/roampay-stellar/#proof) · [Watch the 81-second v2 demo](https://roamfilm.github.io/roampay-stellar/demo.html) · [Give feedback](https://roamfilm.github.io/roampay-stellar/feedback.html)
 
 ![A RoamPay invoice for one video and three creative collaborators](docs/invoice.jpg)
 
@@ -11,6 +11,10 @@
 An editor sends a revision. The client still has the first export, the invoice says “final” and three people are waiting for payment. RoamPay ties a specific **review copy** or **final export** to an itemized invoice. A client checks their copy locally, reviews the recipients and signs a single Stellar Testnet transaction. The original invoice link can then recover the receipt on another device.
 
 The first audience is small post-production teams that agree on their split up front. [Field notes and test plan](docs/field-notes.md) separate public accounts of the problem from independent product feedback. No adoption or customer metrics are claimed.
+
+## Watch the walkthrough
+
+[Play the captioned v2 demo](https://roamfilm.github.io/roampay-stellar/demo.html) or [open the 1080p MP4](https://roamfilm.github.io/roampay-stellar/docs/demo.mp4). The player lets you jump to the file check at 0:35, the two-payer test at 0:54 and the receipt at 1:10. The animation illustrates the Varial signing path. The recorded ledger test used disposable SDK accounts.
 
 ## Two payers, one settlement
 
@@ -21,7 +25,7 @@ Two disposable clients submitted independently signed transactions for **the sam
 | [Signed receipt](assets/guarded.json) | Compare the SHA-256 fingerprint with [Solstice](assets/solstice.mp4), then verify the invoice signature and hash memo with `npm run verify`. |
 | [Operations](https://horizon-testnet.stellar.org/transactions/8cca43a3c17d26db25db51f18fd5123448c9eb47a3d631e51bc76ca4e2f3fbc0/operations) | One `create_account` and three native payments. The crew received 120 test XLM, plus a separate 1 test XLM marker reserve and 0.00004 test XLM fee charged to the payer. |
 | [Race record](assets/guarded-race.json) | Compare source accounts, memo, marker and recipient amounts on the two signed envelopes. A rejected attempt can still cost a network fee. |
-| [Original walkthrough receipt](assets/proof.json) | The video shows the first version at ledger 6503026. It predates the wallet option and marker. The app still verifies this receipt. Old unsigned links cannot initiate payments. |
+| [Archived v1 receipt](assets/proof.json) | This archived v1 example from ledger 6503026 predates the wallet option and marker. The app still verifies this receipt. Old unsigned links cannot initiate payments. |
 
 ## Try it in two browsers
 
